@@ -1,8 +1,26 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#641f36"><title>Jeu de révision</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4eae2;color:#29232a;font-family:system-ui,-apple-system,sans-serif}main{max-width:680px;margin:auto;padding:20px 16px}header{text-align:center;padding:18px 4px}small{color:#87334d;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font:bold 2.2rem Georgia;color:#641f36;margin:10px 0}.panel{background:#fffaf5;border:1px solid #e8d9cf;border-radius:22px;padding:18px;box-shadow:0 12px 30px #48202a12}.line{display:flex;justify-content:space-between;color:#756b70;font-size:.9rem}.bar{height:8px;background:#eaded7;border-radius:9px;margin:12px 0 20px;overflow:hidden}.fill{height:100%;background:#87334d;width:0}.card{min-height:250px;border-radius:18px;background:#fbf1eb;border:1px solid #eee0d8;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;cursor:pointer}.tag{color:#87334d;font-weight:800;letter-spacing:2px;font-size:.75rem;text-transform:uppercase;margin-bottom:18px}.content{font:bold 1.6rem/1.35 Georgia}.hint{color:#756b70;margin-top:20px;font-size:.88rem}button{border:0;border-radius:13px;padding:14px;font:inherit;font-weight:750;cursor:pointer;min-height:48px}.main{background:#641f36;color:white;width:100%;margin-top:14px}.row{display:flex;gap:10px;margin-top:10px}.row button{flex:1}.soft{background:#efe2db;color:#641f36}.yes{background:#e2f0e8;color:#1d6845}.no{background:#f5e5e2;color:#914141}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{text-align:center;background:#f3e8e1;border-radius:12px;padding:10px}.stat b{display:block;color:#641f36;font-size:1.3rem}.stat span{font-size:.75rem;color:#756b70}.hide{display:none!important}.finish{text-align:center;padding:20px}.finish h2{font:bold 2rem Georgia;color:#641f36}.note{text-align:center;color:#756b70;font-size:.8rem;margin:18px 5px}
+
+.answerItem{padding:14px 0;border-bottom:1px solid #eaded7}.answerItem:last-child{border-bottom:0}.answerItem b{display:block;color:#641f36;margin-bottom:7px}.answerItem p{margin:0;line-height:1.5}
+.courseRecall{margin-top:12px;padding:11px 12px;border-left:4px solid #641f36;background:#fffaf5;border-radius:9px;font-size:.92rem;line-height:1.5}
+.courseRecall strong{display:block;color:#641f36;margin-bottom:4px;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+
 </style></head><body><main><header><small>Jeu de révision · Bac Pro</small><h1>Les différents types de terrorisme</h1><p>12 cartes · Révise à ton rythme</p></header>
 <section class="panel" id="game"><div class="line"><span id="counter"></span><span id="state">Question</span></div><div class="bar"><div class="fill" id="progress"></div></div><div class="card" id="card" tabindex="0"><div class="tag" id="tag">Question</div><div class="content" id="content"></div><div class="hint" id="hint">Appuie sur la carte pour voir la réponse</div></div><button class="main" id="flip">Afficher la réponse</button><div class="row hide" id="grade"><button class="yes" id="yes">✓ Je savais</button><button class="no" id="no">↻ À revoir</button></div><div class="row"><button class="soft" id="prev">← Précédente</button><button class="soft" id="next">Suivante →</button></div><div class="stats"><div class="stat"><b id="known">0</b><span>Je savais</span></div><div class="stat"><b id="missed">0</b><span>À revoir</span></div><div class="stat"><b id="left">12</b><span>Restantes</span></div></div></section>
+<div style="max-width:680px;margin:12px auto;padding:0 16px"><button class="soft" id="answersToggle" style="width:100%">📖 Consulter toutes les réponses</button></div><section class="panel hide" id="answersPanel" style="max-width:680px;margin:0 auto 18px"><h2 style="color:#641f36;font-family:Georgia">Questions et réponses</h2><p style="color:#756b70">Retrouve les 12 questions avec leur réponse juste en dessous.</p><div id="answersList"></div></section>
+
+<section class="panel" id="quiz" style="max-width:680px;margin:18px auto">
+<h2 style="color:#641f36;font-family:Georgia;margin-top:0">✍️ Tester mes réponses</h2>
+<p style="color:#756b70">Écris ta réponse avec tes mots, puis appuie sur « Vérifier ». Le jeu accepte les formulations proches si les idées essentielles sont présentes.</p>
+<div class="line"><span id="qCounter">Question 1 / 12</span><span id="qScore">Score : 0 / 12</span></div>
+<div class="bar"><div class="fill" id="qProgress"></div></div>
+<h3 id="qText" style="font: bold 1.25rem/1.4 Georgia;color:#352832"></h3>
+<textarea id="qInput" rows="3" placeholder="Écris ta réponse ici…" style="width:100%;padding:13px;border:1px solid #d9c8bf;border-radius:12px;font:inherit;resize:vertical"></textarea>
+<button class="main" id="qCheck">Vérifier ma réponse</button>
+<div id="qFeedback" class="hide" style="margin-top:14px;padding:14px;border-radius:14px;background:#f3e8e1;line-height:1.5"></div>
+<div class="row"><button class="soft" id="qNext" disabled>Question suivante →</button><button class="soft" id="qRestart">Recommencer</button></div>
+</section>
 <section class="panel finish hide" id="finish"><small>Fin de la session</small><h2>Bien joué !</h2><p id="result"></p><div class="stats"><div class="stat"><b id="fk">0</b><span>Je savais</span></div><div class="stat"><b id="fm">0</b><span>À revoir</span></div><div class="stat"><b>12</b><span>Cartes</span></div></div><button class="main" id="retry">Rejouer les cartes à revoir</button><button class="soft" style="width:100%;margin-top:10px" id="restart">Recommencer les 12 cartes</button></section>
 <p class="note">Questions et réponses conservées à l’identique. Jeu autonome, utilisable hors connexion après téléchargement.</p></main>
 <script>
@@ -18,4 +36,32 @@ el('prev').onclick=()=>{if(i>0){i--;turned=false;draw();}};el('next').onclick=()
 el('retry').onclick=()=>{const list=[...missed];known.clear();missed.clear();start(list.length?list:cards.map((_,n)=>n));};
 el('restart').onclick=()=>{known.clear();missed.clear();start(cards.map((_,n)=>n));};
 draw();
+
+// Questionnaire écrit avec validation souple des idées essentielles.
+const checks=[
+ a=>['individuel','organise','etat','cyberterrorisme'].every(x=>a.includes(x)),
+ a=>(a.includes('dehors')||a.includes('hors'))&&a.includes('structure')&&(a.includes('commandement')||a.includes('commande')),
+ a=>a.includes('non')&&(a.includes('ideologie')||a.includes('ideologique')),
+ a=>a.includes('loup')&&a.includes('solitaire'),
+ a=>a.includes('organisation')&&a.includes('structure')&&(a.includes('plusieurs')||a.includes('membres')),
+ a=>a.includes('criminel'),
+ a=>a.includes('gouvernement'),
+ a=>a.includes('exception')&&a.includes('violent'),
+ a=>a.includes('administre')&&(a.includes('partie')||a.includes('population')),
+ a=>a.includes('raison')&&a.includes('etat'),
+ a=>(a.includes('desorganisation')||a.includes('desorganiser'))&&(a.includes('systeme')||a.includes('information')),
+ a=>a.includes('1990')&&(a.includes('debut')||a.includes('annee'))
+];
+const courseRecall=["Les quatre catégories présentées sont : le terrorisme individuel, le terrorisme organisé, le terrorisme d’État et le cyberterrorisme.", "« Actes violents sont perpétrés en dehors d’une structure de commandement. »", "« Quelle qu’en soit l’idéologie. »", "« Terrorisme de type “Loup Solitaire”. »", "« Formations ou organisations structurées comprenant plusieurs membres. »", "« Disposant de soutiens financiers parfois issus du milieu criminel. »", "« Utilisation par un gouvernement… »", "« …de mesures d’exception et d’actes violents… »", "« …à l’encontre d’une partie de ses administrés… »", "« …sous couvert de raison(s) d’État. »", "« Attaques informatiques dans le but de créer la désorganisation des systèmes d’informations. »", "« Une sous-culture criminelle cybernétique a émergé au début des années 1990. »"];
+let qi=0,qAnswers=Array(cards.length).fill(null),qLocked=false;
+const norm=s=>s.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function qDraw(){el('qCounter').textContent=`Question ${qi+1} / ${cards.length}`;el('qScore').textContent=`Score : ${qAnswers.filter(x=>x===true).length} / ${cards.length}`;el('qProgress').style.width=((qi+1)/cards.length*100)+'%';el('qText').textContent=cards[qi][0];el('qInput').value='';el('qFeedback').classList.add('hide');el('qNext').disabled=true;el('qNext').textContent=qi===cards.length-1?'Voir mon résultat':'Question suivante →';qLocked=false;}
+el('qCheck').onclick=()=>{if(qLocked)return;const answer=norm(el('qInput').value);if(answer.length<2){el('qFeedback').textContent='Écris d’abord ta réponse pour pouvoir la vérifier.';el('qFeedback').classList.remove('hide');return;}const ok=checks[qi](answer);qAnswers[qi]=ok;qLocked=true;el('qFeedback').style.background=ok?'#e2f0e8':'#f5e5e2';el('qFeedback').innerHTML=`<strong>${ok?'✓ Bonne réponse !':'↻ Pas tout à fait.'}</strong><br>${ok?'Tu as retrouvé les idées essentielles.':'Voici la réponse attendue :'}<br><strong>${cards[qi][1]}</strong><div class="courseRecall"><strong>📘 Rappel du cours</strong>${courseRecall[qi]}</div>`;el('qFeedback').classList.remove('hide');el('qNext').disabled=false;el('qScore').textContent=`Score : ${qAnswers.filter(x=>x===true).length} / ${cards.length}`;};
+el('qNext').onclick=()=>{if(!qLocked)return;if(qi<cards.length-1){qi++;qDraw();}else{const score=qAnswers.filter(x=>x===true).length;el('qFeedback').innerHTML=`<h3 style="margin:0 0 8px;color:#641f36">Résultat : ${score} / ${cards.length}</h3><p>Bonnes réponses : ${score}<br>À revoir : ${cards.length-score}</p><p>Tu peux recommencer le questionnaire pour t’entraîner.</p>`;el('qFeedback').classList.remove('hide');el('qNext').disabled=true;el('qCheck').disabled=true;}};
+el('qRestart').onclick=()=>{qi=0;qAnswers=Array(cards.length).fill(null);el('qCheck').disabled=false;qDraw();};
+qDraw();
+
+el('answersToggle').onclick=()=>{const panel=el('answersPanel');const opening=panel.classList.contains('hide');panel.classList.toggle('hide');el('answersToggle').textContent=opening?'✕ Masquer les réponses':'📖 Consulter toutes les réponses';};
+el('answersList').innerHTML=cards.map((c,n)=>`<div class="answerItem"><b>${n+1}. ${c[0]}</b><p>${c[1]}</p></div>`).join('');
+
 </script></body></html>
